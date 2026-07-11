@@ -1,43 +1,41 @@
-import os
-import time
+import streamlit as st
 
+st.set_page_config(
+    page_title="Cookie Review",
+    page_icon="🍪"
+)
 
-def animate_text(text, delay=0.04):
-    for char in text:
-        print(char, end="", flush=True)
-        time.sleep(delay)
-    print()
+st.title("🍪 Cookie Review")
+st.subheader("Shining Bakery")
 
+customer = st.text_input("Customer", "Rachel")
+baker = st.text_input("Baker", "Shining")
+cookie = st.text_input("Cookie Flavor", "Marshmallow Cookies")
 
-def show_animation():
-    os.system("cls" if os.name == "nt" else "clear")
-    print("🍪 Cookie Review")
-    print("=" * 20)
-    time.sleep(0.5)
+price = st.number_input("Price (Rp)", value=10000)
+rating = st.slider("Rating", 0.0, 10.0, 8.5)
 
-    print("\nPreparing your review")
-    for i in range(4):
-        print("🍪" + ("." * i), end="\r", flush=True)
-        time.sleep(0.4)
-    print("\n")
+if st.button("Generate Review 🍪"):
 
-    animate_text("Customer: Rachel")
-    animate_text("Baker: Shining")
-    animate_text("Cookie Flavor: Marshmallow Cookies")
-    animate_text("Price: Rp10000")
+    st.markdown("## 🧾 Cookie Review Receipt")
 
-    rating = 8.5
-    if rating >= 10:
-        review_text = "Review: Excellent Cookie ⭐⭐⭐⭐⭐"
+    st.write(f"**Customer:** {customer}")
+    st.write(f"**Baker:** {baker}")
+    st.write(f"**Cookie:** {cookie}")
+    st.write(f"**Price:** Rp {price:,}")
+    st.write(f"**Rating:** {rating}/10")
+
+    if rating >= 9:
+        st.success("⭐⭐⭐⭐⭐ Excellent Cookie")
+        st.balloons()
+
     elif rating >= 7:
-        review_text = "Review: Good Cookie ⭐⭐⭐⭐"
+        st.success("⭐⭐⭐⭐ Good Cookie")
+
     elif rating >= 4:
-        review_text = "Review: Average Cookie ⭐⭐⭐"
+        st.warning("⭐⭐⭐ Average Cookie")
+
     else:
-        review_text = "Review: Needs Improvement ⭐"
+        st.error("⭐ Needs Improvement")
 
-    animate_text(review_text)
-    animate_text("Buy Again: YESS!!")
-
-
-show_animation()
+    st.write("Thank you for your great cookie! 🍪")
