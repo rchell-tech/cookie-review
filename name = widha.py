@@ -1,0 +1,2 @@
+name = widha
+print(name)
